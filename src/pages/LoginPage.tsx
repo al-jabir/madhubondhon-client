@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
-import { HeartHandshake, Lock, Mail, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { HeartHandshake, Lock, User, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "../api/errors";
 import { useAuth } from "../context/useAuth";
@@ -9,11 +9,11 @@ import { UserRole } from "../types";
 
 export const LoginPage: React.FC = () => {
   const { user, isAuthenticated, isLoading, login } = useAuth();
-  const { t } = useLanguage();
+  const { t, isBengali } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -43,14 +43,14 @@ export const LoginPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
-    if (!email || !password) {
+    if (!identifier.trim() || !password) {
       setErrorMessage(t('auth.errorEmpty'));
       return;
     }
 
     try {
       setIsSubmitting(true);
-      const loggedInUser = await login({ email: email.trim(), password });
+      const loggedInUser = await login({ identifier: identifier.trim(), password });
       toast.success(t('auth.loginSuccess'));
 
       const isAdminRole =
@@ -97,14 +97,15 @@ export const LoginPage: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-label">{t('auth.emailLabel')}</label>
+              <label className="mb-label">{isBengali ? 'ইউজারনেম অথবা ইমেইল' : 'Username or email'}</label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t('auth.emailPlaceholder')}
+                  type="text"
+                  autoComplete="username"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder={isBengali ? 'ইউজারনেম বা name@example.com' : 'Username or name@example.com'}
                   required
                   className="mb-input pl-10"
                 />

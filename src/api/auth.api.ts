@@ -4,6 +4,7 @@ import { ApiResponse, User, Gender } from '../types';
 export const authApi = {
   async register(data: {
     name: string;
+    username: string;
     email: string;
     phone?: string;
     gender?: Gender;
@@ -18,7 +19,7 @@ export const authApi = {
     return res.data;
   },
 
-  async login(data: { email: string; password: string }) {
+  async login(data: { identifier: string; password: string }) {
     const res = await apiClient.post<ApiResponse<{ user: User; accessToken: string; refreshToken: string }>>(
       '/auth/login',
       data,

@@ -42,7 +42,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     initAuth();
   }, [refreshUser]);
 
-  const login = async (data: { email: string; password: string }): Promise<User> => {
+  const login = async (data: { identifier: string; password: string }): Promise<User> => {
     const res = await authApi.login(data);
     if (res.data?.accessToken && res.data.refreshToken && res.data.user) {
       localStorage.setItem('accessToken', res.data.accessToken);
@@ -59,6 +59,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const register = async (data: {
     name: string;
+    username: string;
     email: string;
     phone?: string;
     gender?: Gender;

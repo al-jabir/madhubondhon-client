@@ -62,7 +62,7 @@ export const AdminLoginPage: React.FC = () => {
 
     try {
       setIsSubmitting(true);
-      const loggedInUser = await login({ email: cleanEmail, password });
+      const loggedInUser = await login({ identifier: cleanEmail, password });
 
       const isAdminRole =
         loggedInUser?.role === UserRole.ADMIN ||
@@ -171,15 +171,15 @@ export const AdminLoginPage: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-ink mb-1.5">
-                  {t('admin.adminEmailLabel')}
+                  {isBengali ? 'ইউজারনেম অথবা ইমেইল' : 'Username or email'}
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
-                    type="email"
+                    type="text"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@admin.com"
+                    placeholder="admin@admin.com or username"
                     required
                     autoFocus
                     autoComplete="username"

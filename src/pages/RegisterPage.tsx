@@ -27,6 +27,7 @@ export const RegisterPage: React.FC = () => {
 
   const [gender, setGender] = useState<Gender | ''>('');
   const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
@@ -38,10 +39,7 @@ export const RegisterPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const hasMinLength = password.length >= 8;
-  const hasUpper = /[A-Z]/.test(password);
-  const hasLower = /[a-z]/.test(password);
-  const hasNumber = /\d/.test(password);
-  const isPasswordValid = hasMinLength && hasUpper && hasLower && hasNumber;
+  const isPasswordValid = hasMinLength;
   const passwordsMatch = confirmPassword.length > 0 && password === confirmPassword;
   const isDuplicateEmail =
     errorMessage.includes('ইতিমধ্যে') ||
@@ -64,7 +62,7 @@ export const RegisterPage: React.FC = () => {
       return;
     }
 
-    if (!name.trim() || !email.trim() || !dateOfBirth || !password || !confirmPassword) {
+    if (!name.trim() || !username.trim() || !email.trim() || !dateOfBirth || !password || !confirmPassword) {
       setErrorMessage(
         isBengali ? 'সবগুলো আবশ্যক তথ্য পূরণ করুন।' : 'Please fill in all required fields.'
       );
@@ -84,8 +82,8 @@ export const RegisterPage: React.FC = () => {
     if (!isPasswordValid) {
       setErrorMessage(
         isBengali
-          ? 'পাসওয়ার্ডে অন্তত ৮ অক্ষর, একটি বড় হাতের অক্ষর, একটি ছোট হাতের অক্ষর এবং একটি সংখ্যা দিন।'
-          : 'Password must have at least 8 characters, an uppercase letter, a lowercase letter, and a number.'
+          ? 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে। বড়/ছোট হাতের অক্ষর আপনার পছন্দমতো দিন।'
+          : 'Password must be at least 8 characters. Use uppercase or lowercase as you prefer.'
       );
       return;
     }
@@ -103,6 +101,7 @@ export const RegisterPage: React.FC = () => {
       setIsSubmitting(true);
       await register({
         name: name.trim(),
+        username: username.trim().toLowerCase(),
         email: email.trim().toLowerCase(),
         phone: phone.trim() || undefined,
         gender,
@@ -128,9 +127,6 @@ export const RegisterPage: React.FC = () => {
 
   const rules: { ok: boolean; label: string }[] = [
     { ok: hasMinLength, label: isBengali ? 'কমপক্ষে ৮টি অক্ষর' : 'At least 8 characters' },
-    { ok: hasUpper, label: isBengali ? 'বড় হাতের একটি অক্ষর (A-Z)' : 'One uppercase letter (A-Z)' },
-    { ok: hasLower, label: isBengali ? 'ছোট হাতের একটি অক্ষর (a-z)' : 'One lowercase letter (a-z)' },
-    { ok: hasNumber, label: isBengali ? 'কমপক্ষে একটি সংখ্যা (০-৯)' : 'At least one number (0-9)' },
   ];
 
   return (
@@ -223,6 +219,7 @@ export const RegisterPage: React.FC = () => {
                   </div>
                 )}
               </div>
+
             )}
 
             <p className="mb-5 text-xs text-ink-3">
@@ -282,6 +279,32 @@ export const RegisterPage: React.FC = () => {
                     className="mb-input pl-10"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="mb-label">
+                  {isBengali ? 'ইউজারনেম' : 'Username'} <span className="text-brand">*</span>
+                </label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder={isBengali ? '৩-৩০ অক্ষর, যেমন: madhu_123' : '3–30 characters, e.g. madhu_123'}
+                    required
+                    minLength={3}
+                    maxLength={30}
+                    pattern="[A-Za-z0-9._-]+"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    className="mb-input pl-10"
+                  />
+                </div>
+                <p className="mt-1 text-[11px] text-ink-3">
+                  {isBengali ? 'ইংরেজি অক্ষর, সংখ্যা, ডট, আন্ডারস্কোর বা হাইফেন ব্যবহার করুন।' : 'Use English letters, numbers, dots, underscores or hyphens.'}
+                </p>
               </div>
 
               <div>
@@ -401,8 +424,11 @@ export const RegisterPage: React.FC = () => {
               {/* Password requirement checklist */}
               <div className="p-4 rounded-2xl bg-elev border border-line space-y-2.5 text-xs">
                 <div className="text-[11px] font-bold text-ink-2">
-                  {isBengali ? 'পাসওয়ার্ডের প্রয়োজনীয় শর্তাবলি:' : 'Password Requirements:'}
+                    {isBengali ? 'পাসওয়ার্ডের শর্ত:' : 'Password rule:'}
                 </div>
+                <p className="text-[11px] text-ink-3">
+                  {isBengali ? 'বড়/ছোট হাতের অক্ষর মেশানো বাধ্যতামূলক নয়। পাসওয়ার্ড case-sensitive।' : 'You do not need to mix uppercase and lowercase. Passwords are case-sensitive.'}
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {rules.map(({ ok, label }) => (
                     <div

@@ -167,8 +167,8 @@ export default function PasswordRecoveryPage() {
                   </div>
                   <p className="text-[11px] text-ink-3 mt-1">
                     {isBengali
-                      ? "অন্তত ৮ অক্ষর, বড় ও ছোট হাতের অক্ষর এবং সংখ্যা দিন।"
-                      : "Minimum 8 characters with letters, uppercase, and numbers."}
+                      ? "কমপক্ষে ৮ অক্ষর দিন। বড়/ছোট হাতের অক্ষর আপনার পছন্দমতো ব্যবহার করুন।"
+                      : "At least 8 characters. Use uppercase or lowercase as you prefer."}
                   </p>
                 </div>
 

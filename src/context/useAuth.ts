@@ -5,9 +5,10 @@ interface AuthContextType {
   user: User | null;
   isLoading: boolean;
   isAuthenticated: boolean;
-  login: (data: { email: string; password: string }) => Promise<User>;
+  login: (data: { identifier: string; password: string }) => Promise<User>;
   register: (data: {
     name: string;
+    username: string;
     email: string;
     phone?: string;
     gender?: Gender;
