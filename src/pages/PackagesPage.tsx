@@ -11,9 +11,7 @@ import {
   ShieldCheck, 
   Sparkles,
   ArrowRight,
-  Ticket,
   Tag,
-  Percent
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { paymentsApi } from '../api/payments.api';
@@ -59,8 +57,8 @@ export const PackagesPage: React.FC = () => {
             : `Coupon applied! You got ৳${res.data.discountAmount} discount.`
         );
       }
-    } catch (err: any) {
-      const msg = err.response?.data?.message || (isBengali ? 'অবৈধ বা মেয়াদোত্তীর্ণ কুপন।' : 'Invalid or expired coupon.');
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || (isBengali ? 'অবৈধ বা মেয়াদোত্তীর্ণ কুপন।' : 'Invalid or expired coupon.');
       toast.error(msg);
       setAppliedCoupon(null);
     } finally {
