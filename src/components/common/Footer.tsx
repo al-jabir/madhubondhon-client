@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
   const settings = settingsData?.data?.settings;
 
   return (
-    <footer className="bg-[#0b111a] text-slate-300 pt-10 sm:pt-14 pb-8 border-t border-slate-800">
+    <footer className="bg-[#0b111a] text-slate-300 pt-10 sm:pt-14 pb-8 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-12">
           {/* Brand */}
@@ -97,33 +97,40 @@ export const Footer: React.FC = () => {
           <div>
             <h4 className="font-semibold text-base mb-3 flex items-center gap-1.5 text-white">
               <PhoneCall className="w-4 h-4 text-emerald-400" />
-              {isBengali ? 'সহায়তা ও সতকর্তা' : 'Support & Safety'}
+              <span>{isBengali ? 'সহায়তা ও সতর্কতা' : 'Support & Safety'}</span>
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed mb-4">
               {isBengali
                 ? 'যে কোনো অননুমোদিত আর্থিক লেনদেন থেকে বিরত থাকুন। পাত্র/পাত্রীর পারিবারিক তথ্য অভিভাবক মারফত সরাসরি যাচাই করুন।'
                 : 'Avoid any unofficial transactions. Always verify matrimonial family details directly via lawful guardians.'}
             </p>
-            <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-1">
-              <p className="font-semibold text-white">
-                {isBengali ? 'জরুরি যোগাযোগ ও সাপোর্ট:' : 'Emergency Contact & Support:'}
+            <div className="p-4 rounded-2xl bg-[#121a24] border border-white/10 text-xs space-y-2 shadow-xs">
+              <p className="font-bold text-slate-200 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>{isBengali ? 'জরুরি যোগাযোগ ও সাপোর্ট:' : 'Emergency Contact & Support:'}</span>
               </p>
-              <p className="text-emerald-400 font-mono">
+              <a
+                href={`mailto:${settings?.contactEmail || 'support@madhubondhon.com'}`}
+                className="text-emerald-400 hover:text-emerald-300 font-mono text-xs block transition-colors underline-offset-2 hover:underline"
+              >
                 {settings?.contactEmail || 'support@madhubondhon.com'}
-              </p>
+              </a>
               {settings?.contactPhone && (
-                <p className="text-slate-300 font-mono text-[11px]">
+                <a
+                  href={`tel:${settings.contactPhone}`}
+                  className="text-slate-300 hover:text-white font-mono text-xs block transition-colors"
+                >
                   {settings.contactPhone}
-                </p>
+                </a>
               )}
-              <p className="text-slate-400">
-                {settings?.officeAddress || (isBengali ? 'টাঙ্গাইল সদর, টাঙ্গাইল, বাংলাদেশ' : 'Tangail Sadar, Tangail, Bangladesh')}
+              <p className="text-slate-400 text-[11px] leading-relaxed pt-0.5">
+                {settings?.officeAddress || (isBengali ? 'ভিক্টোরিয়া রোড, টাঙ্গাইল সদর, টাঙ্গাইল' : 'Victoria Road, Tangail Sadar, Tangail')}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="flex items-center flex-wrap gap-x-2">
             <span>© {new Date().getFullYear()} {t('footer.copyright')}</span>
           </p>
