@@ -181,7 +181,7 @@ export const PackagesPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-md border border-white/25 rounded-2xl p-5 text-center sm:min-w-[200px] flex flex-col items-center justify-center">
+          <div className="bg-white/10 backdrop-blur-md border border-white/25 rounded-2xl p-5 text-center sm:min-w-50 flex flex-col items-center justify-center">
             <div className="w-12 h-12 rounded-full bg-gold text-white flex items-center justify-center mb-2 shadow-md">
               <Coins className="w-6 h-6 fill-current" />
             </div>
