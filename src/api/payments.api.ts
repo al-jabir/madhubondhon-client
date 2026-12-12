@@ -3,6 +3,7 @@ import { ApiResponse, CreditPackage, CreditTransaction } from '../types';
 
 export interface PackagesResponse {
   packages: CreditPackage[];
+  paymentsConfigured: boolean;
   instructions: {
     bkashNumber: string;
     bkashType: string;

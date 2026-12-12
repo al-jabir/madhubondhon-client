@@ -54,15 +54,17 @@ npm run build
 | **পাত্র (Male User)** | `male@local.test` | `Password123!` | পাত্রের টেস্ট বায়োডাটা অ্যাকাউন্ট |
 | **পাত্রী (Female User)** | `female@local.test` | `Password123!` | পাত্রীর টেস্ট বায়োডাটা অ্যাকাউন্ট |
 
-### ২. সিডেড ডাটাবেজ অ্যাকাউন্টস (`npm run seed` / Production Seed)
+### ২. লোকাল ডেমো সিড অ্যাকাউন্টস (শুধু development)
 | রোল (Role) | ইমেইল (Email) | পাসওয়ার্ড | বিবরণ |
 |---|---|---|---|
-| **Super Admin** | `admin@admin.com` | `Admin123!` | সম্পূর্ণ প্ল্যাটফর্ম নিয়ন্ত্রণ, ইউজার ও রোল ম্যানেজমেন্ট |
-| **Super Admin** | `superadmin@madhubondhon.com` | `Password123!` | সকল পারমিশন ও রোল ম্যানেজমেন্ট |
-| **Admin** | `admin@madhubondhon.com` | `Password123!` | ইউজার নিয়ন্ত্রণ ও স্ট্যাটাস আপডেট |
-| **Moderator** | `moderator@madhubondhon.com` | `Password123!` | রিপোর্ট সমাধান ও প্রোফাইল অনুমোদন |
-| **Customer (Male)** | `customer.male@madhubondhon.com` | `Password123!` | পাত্রের টেস্ট অ্যাকাউন্ট (টাঙ্গাইল সদর) |
-| **Customer (Female)** | `customer.female@madhubondhon.com` | `Password123!` | পাত্রীর টেস্ট অ্যাকাউন্ট (মধুপুর) |
+| **Super Admin** | `admin@admin.com` | `Admin123!` | সম্পূর্ণ প্ল্যাটফর্ম নিয়ন্ত্রণ (শুধু isolated local database) |
+| **Super Admin** | `superadmin@madhubondhon.com` | `Password123!` | লোকাল ডেমো অ্যাকাউন্ট |
+| **Admin** | `admin@madhubondhon.com` | `Password123!` | লোকাল ডেমো অ্যাকাউন্ট |
+| **Moderator** | `moderator@madhubondhon.com` | `Password123!` | লোকাল ডেমো অ্যাকাউন্ট |
+| **Customer (Male)** | `customer.male@madhubondhon.com` | `Password123!` | কাল্পনিক লোকাল ডেমো প্রোফাইল |
+| **Customer (Female)** | `customer.female@madhubondhon.com` | `Password123!` | কাল্পনিক লোকাল ডেমো প্রোফাইল |
+
+এই credentials শুধু লোকাল ডেভেলপমেন্টের জন্য। `server`-এর demo seed production/hosted database-এ চলতে অস্বীকার করে; live administrator আলাদাভাবে নিরাপদ credential দিয়ে provision করতে হবে।
 
 ---
 

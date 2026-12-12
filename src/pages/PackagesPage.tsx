@@ -115,9 +115,9 @@ export const PackagesPage: React.FC = () => {
 
   const packages = pkgData?.data?.packages || [];
   const instructions = pkgData?.data?.instructions || {
-    bkashNumber: '01700000000',
+    bkashNumber: '',
     bkashType: 'Send Money (Personal)',
-    nagadNumber: '01700000000',
+    nagadNumber: '',
     nagadType: 'Send Money (Personal)',
     note: isBengali
       ? 'Send Money করার পর প্রেরক নম্বর ও TrxID প্রদান করুন।'
@@ -137,6 +137,10 @@ export const PackagesPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!pkgData?.data?.paymentsConfigured) {
+      toast.error(isBengali ? 'পেমেন্ট গ্রহণের নম্বর এখনও সেট করা হয়নি।' : 'Payment receiving numbers are not configured yet.');
+      return;
+    }
     if (!selectedPkg) {
       toast.error(isBengali ? 'দয়া করে একটি প্যাকেজ নির্বাচন করুন' : 'Please select a package');
       return;
@@ -414,7 +418,7 @@ export const PackagesPage: React.FC = () => {
                       : isBengali
                       ? 'নগদ নম্বর'
                       : 'Nagad Number'}{' '}
-                    ({instructions.bkashType})
+                    ({paymentMethod === 'bkash' ? instructions.bkashType : instructions.nagadType})
                   </span>
                   <span className="text-gold font-bold">
                     {appliedCoupon ? (
@@ -435,7 +439,7 @@ export const PackagesPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 bg-brand-soft p-3 rounded-xl border border-brand/25">
+                {pkgData?.data?.paymentsConfigured ? <div className="flex items-center justify-between gap-3 bg-brand-soft p-3 rounded-xl border border-brand/25">
                   <span className="font-mono text-lg sm:text-xl font-bold tracking-wider text-ink">
                     {paymentMethod === 'bkash' ? instructions.bkashNumber : instructions.nagadNumber}
                   </span>
@@ -454,7 +458,9 @@ export const PackagesPage: React.FC = () => {
                     {copiedType ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedType ? (isBengali ? 'কপি হয়েছে' : 'Copied') : isBengali ? 'কপি করুন' : 'Copy'}</span>
                   </button>
-                </div>
+                </div> : <p role="status" className="rounded-xl border border-gold/30 bg-gold-soft p-3 text-sm text-ink-2">
+                  {isBengali ? 'পেমেন্ট সেবা সাময়িকভাবে প্রস্তুত নয়। অনুগ্রহ করে পরে চেষ্টা করুন।' : 'Payments are not configured yet. Please try again later.'}
+                </p>}
 
                 <p className="text-[11px] text-ink-3 leading-relaxed">
                   * {instructions.note}
@@ -566,7 +572,7 @@ export const PackagesPage: React.FC = () => {
 
               <button
                 type="submit"
-                disabled={submitMutation.isPending}
+                disabled={submitMutation.isPending || !pkgData?.data?.paymentsConfigured}
                 className="mb-btn-primary w-full py-3 px-4 text-sm"
               >
                 {submitMutation.isPending ? (
